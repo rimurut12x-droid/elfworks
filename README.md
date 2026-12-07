@@ -2,6 +2,8 @@
 
 **Tell the elves who it's for. An AI agent builds them a one-of-a-kind gift page.**
 
+Demo video: https://youtu.be/xkIIYnacOlE
+
 You fill in a short commission: who the gift is for, three things they love, an inside joke, a message, the occasion and a vibe. A Netlify Agent Runner writes a brand-new interactive gift page about that person from scratch, and Netlify deploys it. You get a link to send. The recipient opens a wrapped present, taps it, and unwraps a page that exists for nobody else.
 
 - **Live app:** https://elfworks.netlify.app

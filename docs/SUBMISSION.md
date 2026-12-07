@@ -16,7 +16,7 @@ Deadline: Monday 2026-12-07 23:59 PT = **2026-12-08 07:59 UTC**. Production depl
 | How the app uses it (upload) | `docs/primitive.png` |
 | How the app uses it (text) | Every gift is a real Netlify Agent Runner run. A Netlify Server process queues commissions and starts one agent at a time on a separate "workshop" site, with house rules in AGENTS.md and the person's details passed as data. It follows the run every 6 seconds, streams the agent's steps to the giver over Server-Sent Events, then reads the run's diff and accepts the gift only if it touches exactly gifts/<slug>/index.html. The agent's preview deploy serves the page; the recipient gets a wrapped present that unwraps into it. onShutdown/onStart keep the queue and in-flight run in Netlify Blobs across scale-to-zero. |
 | Code link (optional) | https://github.com/rimurut12x-droid/elfworks |
-| Demo video | (YouTube link after upload) |
+| Demo video | https://youtu.be/xkIIYnacOlE |
 | X handle | @0xmaxzz |
 
 ## Longer description (if there is a free-text field)
