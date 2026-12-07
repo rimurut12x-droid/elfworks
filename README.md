@@ -2,13 +2,12 @@
 
 **Tell the elves who it's for. An AI agent builds them a one-of-a-kind gift page.**
 
-Demo video: https://youtu.be/xkIIYnacOlE
 
 You fill in a short commission: who the gift is for, three things they love, an inside joke, a message, the occasion and a vibe. A Netlify Agent Runner writes a brand-new interactive gift page about that person from scratch, and Netlify deploys it. You get a link to send. The recipient opens a wrapped present, taps it, and unwraps a page that exists for nobody else.
 
 - **Live app:** https://elfworks.netlify.app
 - **Example gift (made by an Agent Runner):** https://agent-6b1645388244d3c68e609c9--elfworks-workshop.netlify.app/gifts/test-ava-k3p9/
-- **Demo video:** (YouTube link after upload)
+- **Demo video:** https://youtu.be/xkIIYnacOlE
 - Built for Netlify Unwrapped, week 1 (gifting), on **Netlify Agent Runners** and **Netlify Server**.
 
 > **Status during judging:** the workshop is closed for new commissions. The hackathon team used up this month's Netlify credits on Agent Runner test runs, and the free plan pauses both new agent runs and production deploys until credits reset. The live site still serves the app and the live workshop feed, the commission form answers that the workshop is closed, and the example gift above (real Agent Runner output) stays up on its preview deploy. The demo video replays that gift's real run on the live frontend. Everything below describes how a commission runs; you can run the full flow yourself with your own Netlify account (see *Run it*).
