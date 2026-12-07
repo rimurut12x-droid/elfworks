@@ -7,3 +7,4 @@ video/public/*.webm
 video/public/*.wav
 video/public/vo/
 .DS_Store
+video/node_modules
