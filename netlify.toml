@@ -1,0 +1,16 @@
+[build]
+  publish = "public"
+  command = "echo 'static frontend, server in netlify/server'"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+[[redirects]]
+  from = "/w/*"
+  to = "/workshop.html"
+  status = 200
+
+[[redirects]]
+  from = "/g/*"
+  to = "/gift.html"
+  status = 200

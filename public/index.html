@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Elfworks — gifts handmade by AI elves</title>
+  <meta name="description" content="Describe someone you love. An AI elf (a Netlify Agent Runner) builds them a one-of-a-kind web gift, live, while you watch." />
+  <meta property="og:title" content="Elfworks — gifts handmade by AI elves" />
+  <meta property="og:description" content="Describe someone you love. An AI elf builds them a one-of-a-kind web gift while you watch." />
+  <meta property="og:image" content="/og.png" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧝</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,800;1,9..144,800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="top"><a class="brand" href="/">Elf<span>works</span></a><span class="pill" id="capPill">Workshop opening…</span></header>
+
+    <section class="hero">
+      <div>
+        <div class="kicker">One-of-a-kind web gifts</div>
+        <h1>Tell us who you love.<br />An AI elf <em>builds</em> their gift.</h1>
+        <p class="lede">Every Elfworks gift is a tiny website made for exactly one person: a mini-game about their cat, a coupon book of your inside jokes, a constellation of their favorite things. A Netlify Agent Runner writes it from scratch while you watch, then you send a link they get to unwrap.</p>
+
+        <div class="bench" id="bench">
+          <h3>Live from the workbench</h3>
+          <div class="now"><div class="elf idle" id="benchElf">🧝</div><div><div id="benchTitle">The elf is waiting for a request.</div><ul class="steps" id="benchSteps"></ul></div></div>
+          <div class="stats" id="benchStats"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Commission a gift</h2>
+        <form class="commission" id="form" autocomplete="off">
+          <div class="row">
+            <label>For<input name="recipient" maxlength="30" required placeholder="Ava" /></label>
+            <label>From<input name="giver" maxlength="30" required placeholder="Sam" /></label>
+          </div>
+          <label>Three things they love <small>(one per box)</small>
+            <input name="love1" maxlength="40" required placeholder="rock climbing" />
+            <input name="love2" maxlength="40" placeholder="matcha" />
+            <input name="love3" maxlength="40" placeholder="her cat Biscuit" />
+          </label>
+          <label>An inside joke <small>(optional)</small><input name="joke" maxlength="120" placeholder="the time we got lost looking for the 'secret' crag" /></label>
+          <label>Your message<textarea name="message" maxlength="280" required placeholder="Thanks for dragging me up every wall this year."></textarea></label>
+          <div class="row">
+            <label>Occasion<select name="occasion"><option>Holidays</option><option>Birthday</option><option>Thank you</option><option>Just because</option><option>New Year</option><option>Congrats</option></select></label>
+            <label>Vibe<select name="vibe"><option>playful</option><option>cozy</option><option>nerdy</option><option>heartfelt</option><option>chaotic</option><option>elegant</option></select></label>
+          </div>
+          <label class="check"><input type="checkbox" name="gallery" /> Show it in the public gallery</label>
+          <input class="hp" name="website" tabindex="-1" aria-hidden="true" />
+          <button class="btn" id="go" type="submit">Send it to the elves 🧝</button>
+          <p class="err" id="err" role="alert"></p>
+          <p class="note">Elves build one gift at a time, a few per day. It usually takes a few minutes. Don't include anything private: the gift page is a public link.</p>
+        </form>
+      </div>
+    </section>
+
+    <h2 class="sec">From the gallery</h2>
+    <div class="gallery" id="gallery"><p class="note" style="color:var(--muted)">No public gifts yet.</p></div>
+
+    <footer class="foot"><span id="inst">Workshop server connecting…</span><span>Built on Netlify Agent Runners + Netlify Server · <a href="https://github.com/rimurut12x-droid/elfworks">source</a></span></footer>
+  </div>
+  <script type="module" src="/home.js"></script>
+</body>
+</html>

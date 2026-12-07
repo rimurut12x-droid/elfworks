@@ -1,0 +1,22 @@
+{
+  "name": "elfworks",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Elfworks: commission a one-of-a-kind web gift, handmade live by a Netlify Agent Runner.",
+  "scripts": {
+    "dev": "netlify dev",
+    "test": "node --test tests/"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12",
+    "@netlify/server": "^0.1.6"
+  },
+  "devDependencies": {
+    "netlify-cli": "^27.23.0"
+  }
+}

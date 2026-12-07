@@ -1,0 +1,9 @@
+node_modules/
+.env
+.netlify/
+video/node_modules/
+video/out/
+video/public/*.webm
+video/public/*.wav
+video/public/vo/
+.DS_Store

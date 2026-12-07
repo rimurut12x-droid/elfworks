@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your gift is in the workshop · Elfworks</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧝</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,800;1,9..144,800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="top"><a class="brand" href="/">Elf<span>works</span></a><span class="pill timer" id="timer"></span></header>
+    <section class="track">
+      <div class="big elf idle" id="elf">🧝</div>
+      <h1 id="title">Finding your request…</h1>
+      <p class="lede" id="sub" style="margin:0 auto"></p>
+      <ul class="steps" id="steps"></ul>
+      <div id="ready" hidden>
+        <p class="lede" style="margin:10px auto">Send this link. They'll get a wrapped present to open.</p>
+        <div class="share"><input id="link" readonly /><button class="btn" id="copy">Copy link</button><a class="btn ghost" id="peek" target="_blank" rel="noopener">Peek inside</a></div>
+      </div>
+      <p class="err" id="fail" style="color:#ff9bb0"></p>
+    </section>
+    <footer class="foot"><span>Built by a Netlify Agent Runner, followed live by Netlify Server.</span><a href="/">Commission another</a></footer>
+  </div>
+  <script type="module">
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+    const id = location.pathname.split("/")[2];
+    let g = null;
+    function render(m) {
+      g = m.gift;
+      const s = g.status;
+      $("elf").classList.toggle("idle", s !== "building" && s !== "checking");
+      $("elf").textContent = s === "ready" ? "🎁" : s === "failed" ? "🫠" : "🧝";
+      $("title").innerHTML =
+        s === "queued" ? `Your gift for ${esc(g.recipient)} is #${m.position} in line` :
+        s === "building" ? `An elf is building ${esc(g.recipient)}'s gift` :
+        s === "checking" ? `Checking the elf's work…` :
+        s === "ready" ? `${esc(g.recipient)}'s gift is wrapped!` : `This one didn't make it`;
+      $("sub").innerHTML = s === "ready" ? `A ${esc(g.vibe)} ${esc(g.occasion.toLowerCase())} gift, made from scratch.` :
+        s === "queued" ? "The workshop builds one gift at a time. Keep this page open, or come back later: the link stays the same." :
+        s === "building" ? `A Netlify Agent Runner is writing a one-of-a-kind page about ${esc(g.loves?.join(", ") ?? "")}.` : "";
+      $("steps").innerHTML = g.steps.map((x) => `<li>${esc(x.title)}</li>`).join("");
+      $("steps").classList.toggle("done", s === "ready" || s === "failed");
+      $("ready").hidden = s !== "ready";
+      if (s === "ready") {
+        $("link").value = `${location.origin}/g/${g.id}`;
+        $("peek").href = `/g/${g.id}`;
+      }
+      $("fail").textContent = s === "failed" ? g.error : "";
+    }
+    const es = new EventSource(`/api/gifts/${id}/events`);
+    es.onmessage = (e) => { const m = JSON.parse(e.data); if (m.t === "gift") render(m); };
+    es.onerror = async () => {
+      const r = await fetch(`/api/gifts/${id}`);
+      if (r.status === 404) { es.close(); $("title").textContent = "No gift with that link."; }
+    };
+    $("copy").onclick = async () => { await navigator.clipboard.writeText($("link").value).catch(() => {}); $("copy").textContent = "Copied!"; };
+    setInterval(() => {
+      if (!g?.startedAt || g.status === "ready" || g.status === "failed") return ($("timer").textContent = "");
+      const s = Math.round((Date.now() - g.startedAt) / 1000);
+      $("timer").textContent = `elf time ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    }, 1000);
+  </script>
+</body>
+</html>

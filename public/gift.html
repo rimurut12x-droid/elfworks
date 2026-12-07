@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>You've got a gift · Elfworks</title>
+  <meta property="og:title" content="Someone made you a gift 🎁" />
+  <meta property="og:image" content="/og.png" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,800;1,9..144,800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="giftpage">
+    <div>
+      <div class="kicker">Elfworks delivery</div>
+      <h1 id="title">A gift is waiting…</h1>
+      <p class="from" id="from"></p>
+      <button class="present" id="present" aria-label="Unwrap your gift"><span class="bow">🎀</span></button>
+      <p class="from" id="hint">Tap the present to unwrap it.</p>
+    </div>
+  </main>
+  <script type="module">
+    const $ = (id) => document.getElementById(id);
+    const id = location.pathname.split("/")[2];
+    let url = null;
+    const r = await fetch(`/api/gifts/${id}`);
+    if (!r.ok) {
+      $("title").textContent = "This gift link doesn't exist.";
+      $("present").hidden = true;
+      $("hint").innerHTML = `<a href="/">Make one for someone</a>`;
+    } else {
+      const g = await r.json();
+      document.title = `A gift for ${g.recipient} · Elfworks`;
+      $("title").textContent = `${g.recipient}, you've got a gift!`;
+      $("from").textContent = `From ${g.giver} · handmade by an AI elf`;
+      if (g.status !== "ready") {
+        $("present").disabled = true;
+        $("hint").textContent = "The elves are still wrapping it. Check back in a few minutes!";
+      }
+      url = g.url;
+    }
+    $("present").onclick = () => {
+      if (!url) return;
+      $("present").classList.add("open");
+      setTimeout(() => (location.href = url), 650);
+    };
+  </script>
+</body>
+</html>

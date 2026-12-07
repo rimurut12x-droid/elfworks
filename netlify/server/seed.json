@@ -1,0 +1,57 @@
+[
+ {
+  "id": "a1b2c3d4e5f6",
+  "slug": "test-ava-k3p9",
+  "url": "https://agent-6b1645388244d3c68e609c9--elfworks-workshop.netlify.app/gifts/test-ava-k3p9/",
+  "credits": 74.45,
+  "seed": true,
+  "request": {
+   "recipient": "Ava",
+   "giver": "Sam",
+   "occasion": "Holidays",
+   "loves": [
+    "rock climbing",
+    "matcha",
+    "her cat Biscuit"
+   ],
+   "joke": "the time we got lost looking for the secret crag",
+   "message": "Thanks for dragging me up every wall this year. Next year we find the secret crag.",
+   "vibe": "playful",
+   "gallery": true
+  },
+  "status": "ready",
+  "createdAt": 1796618400000,
+  "startedAt": 1796618400000,
+  "doneAt": 1796618460000,
+  "steps": [
+   {
+    "at": 1796618400000,
+    "title": "Request received"
+   },
+   {
+    "at": 1796618400000,
+    "title": "Elf assigned"
+   },
+   {
+    "at": 1796618400000,
+    "title": "Reading the workshop rules"
+   },
+   {
+    "at": 1796618400000,
+    "title": "Crafting the gift page"
+   },
+   {
+    "at": 1796618400000,
+    "title": "Wrapping it up (deploying a preview)"
+   },
+   {
+    "at": 1796618400000,
+    "title": "Inspecting the elf's work"
+   },
+   {
+    "at": 1796618400000,
+    "title": "Gift wrapped!"
+   }
+  ]
+ }
+]
