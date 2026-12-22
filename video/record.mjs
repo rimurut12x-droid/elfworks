@@ -3,7 +3,7 @@
 import { chromium } from "/Users/rico/gstack/node_modules/playwright/index.mjs";
 import { mkdirSync, readFileSync, writeFileSync, renameSync, readdirSync } from "node:fs";
 const BASE = "https://elfworks.netlify.app";
-const OUT = "/tmp/elf-rec/out"; mkdirSync(OUT, { recursive: true });
+const OUT = `${process.env.HOME}/.elf-rec/out`; mkdirSync(OUT, { recursive: true });
 const seed = JSON.parse(readFileSync("/Users/rico/BOT TRADE/netlify-w1b/netlify/server/seed.json", "utf8"))[0];
 const exe = `${process.env.HOME}/Library/Caches/ms-playwright/chromium-1254/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing`;
 const browser = await chromium.launch({ executablePath: exe, headless: true });
