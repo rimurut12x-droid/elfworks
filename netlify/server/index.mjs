@@ -291,7 +291,7 @@ export default async (req, context) => {
       day.ips[ip] = (day.ips[ip] ?? 0) + 1;
       step(g, "Request received", `${queue.length} in line`);
       broadcastQueue();
-      startNext();
+      void startNext();
       return json({ id });
     } catch (e) {
       if (e instanceof GiftError) return json({ error: e.message }, 400);
