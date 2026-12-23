@@ -38,7 +38,8 @@ export function makeSlug(recipient, rand = Math.random) {
   const base = recipient
     .toLowerCase()
     .normalize("NFKD")
-    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/[^a-z0-9]/g, "-")
+    .replace(/-+/g, "-")
     .replace(/^-+/, "")
     .replace(/-+$/, "")
     .slice(0, 20) || "gift";
